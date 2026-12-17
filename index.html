@@ -84,6 +84,79 @@
     <button type="button">Submit Quiz</button>
     <p role="status" id="result"></p>
 </main>
-    <script src="js/quiz.js"></script>
+    <script>
+document.querySelector("button").addEventListener("click", gradeQuiz);
+
+let attempts = Number(localStorage.getItem("cst336.lab3.attempts"));
+document.querySelector("#count").textContent = attempts;
+
+// Shuffle the choices for question 1.
+let choices = ["select", "option", "dropdown", "menu"];
+while (choices.length > 0) {
+    let index = Math.floor(Math.random() * choices.length);
+    let choice = choices[index];
+    choices.splice(index, 1);
+
+    let radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "q1";
+    radio.value = choice;
+
+    let label = document.createElement("label");
+    label.textContent = choice;
+    label.prepend(radio);
+    document.querySelector("#q1Choices").append(label);
+}
+
+// Show the feedback and return the points earned.
+function checkAnswer(id, correct) {
+    let message = document.querySelector(id);
+    if (correct) {
+        message.innerHTML = '<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHBhdGggZD0iTTIgMTAgTDggMTYgTDE4IDQiIHN0cm9rZT0iZ3JlZW4iIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPjwvc3ZnPgo=" alt="">Correct!';
+        message.style.color = "green";
+        return 20;
+    } else {
+        message.innerHTML = '<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHBhdGggZD0iTTMgMyBMMTcgMTcgTTMgMTcgTDE3IDMiIHN0cm9rZT0iZmlyZWJyaWNrIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4K" alt="">Incorrect';
+        message.style.color = "firebrick";
+        return 0;
+    }
+}
+
+function gradeQuiz() {
+    let score = 0;
+
+    let selected = document.querySelector("input[name=q1]:checked");
+    let q1 = "";
+    if (selected) {
+        q1 = selected.value;
+    }
+    score += checkAnswer("#q1Message", q1 === "select");
+
+    let q2 = document.querySelector("#q2").value.trim().toLowerCase();
+    score += checkAnswer("#q2Message", q2 === "text");
+
+    let q3 = document.querySelector("#q3").value;
+    score += checkAnswer("#q3Message", q3 === "color");
+
+    let q4 = document.querySelector("#q4").value;
+    score += checkAnswer("#q4Message", q4 === "5");
+
+    let px = document.querySelector("#px").checked;
+    let rem = document.querySelector("#rem").checked;
+    let bold = document.querySelector("#bold").checked;
+    let auto = document.querySelector("#auto").checked;
+    score += checkAnswer("#q5Message", px && rem && !bold && !auto);
+
+    let result = document.querySelector("#result");
+    result.textContent = "Score: " + score + "/100";
+    if (score > 80) {
+        result.textContent += " Congratulations!";
+    }
+
+    attempts++;
+    localStorage.setItem("cst336.lab3.attempts", attempts);
+    document.querySelector("#count").textContent = attempts;
+}
+</script>
 </body>
 </html>
