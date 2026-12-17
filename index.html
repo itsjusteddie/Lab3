@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lab 3: Quiz</title>
+    <script src="js/script.js" defer></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #edf3fa;
+            color: #173453;
+            line-height: 1.5;
+            margin: 15px;
+        }
+        main {
+            max-width: 600px;
+            margin: 25px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ced9e5;
+        }
+        h1 { text-align: center; font-size: 26px; }
+        fieldset {
+            border: 1px solid #b6c9dc;
+            min-width: 0;
+            margin-bottom: 18px;
+        }
+        legend, p { font-weight: bold; }
+        label { display: inline-block; margin-right: 12px; }
+        input, select { font-size: 16px; padding: 4px; max-width: 95%; }
+        img { vertical-align: middle; margin-right: 6px; }
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: #225599;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+        button:hover { background-color: #173453; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>HTML and CSS Quiz</h1>
+    Times taken: <span id="count">0</span>
+    <hr>
+    <fieldset>
+        <legend>1. Which HTML element creates a dropdown menu?</legend>
+        <div id="q1Choices"></div>
+        <p id="q1Message"></p>
+    </fieldset>
+    <fieldset>
+        <legend><label for="q2">2. Which input type creates a single-line plain text box?</label></legend>
+        <input type="text" id="q2" placeholder="Enter the type value">
+        <p id="q2Message"></p>
+    </fieldset>
+    <fieldset>
+        <legend><label for="q3">3. Which CSS property changes the text color?</label></legend>
+        <select id="q3">
+        <option value="">Choose a property</option>
+        <option>background-color</option><option>font-color</option><option>color</option><option>text-style</option>
+    </select>
+        <p id="q3Message"></p>
+    </fieldset>
+    <fieldset>
+        <legend><label for="q4">4. How many questions are in this quiz?</label></legend>
+        <input id="q4" type="number" placeholder="Enter a number">
+        <p id="q4Message"></p>
+    </fieldset>
+    <fieldset>
+        <legend>5. Which are valid CSS length units? Select all that apply.</legend>
+        <div>
+        <label><input type="checkbox" id="px"> px</label>
+        <label><input type="checkbox" id="bold"> bold</label>
+        <label><input type="checkbox" id="rem"> rem</label>
+        <label><input type="checkbox" id="auto"> auto</label>
+    </div>
+        <p id="q5Message"></p>
+    </fieldset>
+    <button type="button">Submit Quiz</button>
+    <p role="status" id="result"></p>
+</main>
+</body>
+</html>
